@@ -1,2 +1,39 @@
-# gcc365
-GCC365 — Grace Community Center website and multilingual community resource platform.
+# GCC365 · Grace Community Center / 恩典社区关怀中心
+
+A multilingual community resource website for newcomers and families, supporting English, Simplified Chinese and Traditional Chinese.
+
+## Features
+- Three-language interface, searchable service directory and service details
+- Links to official public-agency resources
+- Responsive navigation and planned community care, education and newcomer services
+
+A static website without dependencies, APIs, analytics, submissions or server-side storage. Only the preferred language is saved locally. Service areas are in planning; actual availability and professional qualifications must be confirmed.
+
+## Run locally
+
+From the repository root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000.
+
+## Source files
+
+- `index.html` — page structure
+- `style.css` — responsive design
+- `app.js` — language content, service directory, resource links and interactions
+- `community.webp` — existing illustrative website image
+
+Deploy using any static web host; no build step is needed. This repository does not automatically deploy to the existing website.
+
+## Contributing
+
+Use GitHub Issues to suggest improvements. Review all three languages, accessibility, and official resource links. Never commit credentials, private records, or service recipient information.
+
+## Status and license
+
+Initial public source snapshot. No open-source license has been selected yet; public visibility does not grant a general license to reuse the code or image. The website provides general information and referrals, not individualized professional advice.
+
+Contact: info@gcc365.com
