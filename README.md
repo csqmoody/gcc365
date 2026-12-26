@@ -26,7 +26,7 @@ Open http://localhost:8000.
 - `app.js` — language content, service directory, resource links and interactions
 - `community.webp` — existing illustrative website image
 
-Deploy using any static web host; no build step is needed. This repository does not automatically deploy to the existing website.
+Production site: [gcc365.pages.dev](https://gcc365.pages.dev/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The build copies `index.html`, `style.css`, `app.js`, and `community.webp` into `dist/`; only that output is published. Local development requires no build step.
 
 ## Contributing
 
