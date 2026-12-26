@@ -34,6 +34,6 @@ Use GitHub Issues to suggest improvements. Review all three languages, accessibi
 
 ## Status and license
 
-Initial public source snapshot. No open-source license has been selected yet; public visibility does not grant a general license to reuse the code or image. The website provides general information and referrals, not individualized professional advice.
+Early-stage public project. The original website source code and associated software documentation are available under the [MIT License](LICENSE). The existing illustrative image (community.webp), GCC365 name, logos and other brand assets are outside the scope of this software license and are not licensed by it. Third-party materials and linked resources remain subject to their own terms. The website provides general information and referrals, not individualized professional advice.
 
 Contact: info@gcc365.com
