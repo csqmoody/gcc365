@@ -9,8 +9,8 @@ A multilingual community resource website for newcomers and families, supporting
 
 
 ## Features
-- Three-language interface, searchable service directory and service details
-- Links to official public-agency resources
+- Three-language interface, five grouped service areas, searchable service directory and service details
+- Categorized links to official public-agency resources; planned events and volunteer inquiry
 - Responsive navigation and planned community care, education and newcomer services
 
 
@@ -48,10 +48,10 @@ Open http://localhost:8000.
 
 
 
-- `index.html` — page structure
-- `style.css` — responsive design
-- `app.js` — language content, service directory, resource links and interactions
-- `community.webp` — existing illustrative website image
+- `index.html` — standalone deployed page with inlined style and script to avoid stale mixed-asset versions
+- `style.css` — synchronized editable copy of the inline responsive stylesheet
+- `app.js` — synchronized editable copy of inline language content, service directory, links and interactions
+- `community.webp` — archived previous illustration; not referenced by the current page
 - `functions/api/visits.js` — aggregate total and daily page views (Pacific time)
 - `robots.txt` — search crawler directives
 - `sitemap.xml` — canonical indexable homepage
@@ -59,7 +59,7 @@ Open http://localhost:8000.
 
 
 
-Production site: [gcc365.com](https://gcc365.com/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The build copies `index.html`, `style.css`, `app.js`, `community.webp`, `robots.txt`, and `sitemap.xml` into `dist/`; the root `functions/` directory is deployed as Pages Functions. Local static development requires no build step; visit counts are shown only on the production domain. The production D1 binding is `GCC365_STATS`. The database table is initialized with `CREATE TABLE IF NOT EXISTS pageviews (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0 CHECK (views >= 0)) WITHOUT ROWID;`.
+Production site: [gcc365.com](https://gcc365.com/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The build copies `index.html`, `style.css`, `app.js`, `community.webp`, `robots.txt`, and `sitemap.xml` into `dist/`; the root `functions/` directory is deployed as Pages Functions. To update the styles or app script, update their editable copies and synchronize the corresponding inline blocks in `index.html` in the same commit. Local static development requires no build step; visit counts are shown only on the production domain. The production D1 binding is `GCC365_STATS`. The database table is initialized with `CREATE TABLE IF NOT EXISTS pageviews (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0 CHECK (views >= 0)) WITHOUT ROWID;`.
 
 
 
@@ -85,6 +85,7 @@ Early-stage public project. The original website source code and associated soft
 
 
 Contact: info@gcc365.com
+
 
 
 
