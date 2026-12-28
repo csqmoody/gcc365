@@ -53,13 +53,15 @@ Open http://localhost:8000.
 - `app.js` — synchronized editable copy of inline language content, service directory, links and interactions
 - `community.webp` — archived previous illustration; not referenced by the current page
 - `functions/api/visits.js` — aggregate total and daily page views (Pacific time)
+- `functions/_middleware.js` — returns a real 404 page for unknown paths
+- `404.html` — not-found page (also served by the middleware)
 - `robots.txt` — search crawler directives
 - `sitemap.xml` — canonical indexable homepage
 
 
 
 
-Production site: [gcc365.com](https://gcc365.com/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The build copies `index.html`, `style.css`, `app.js`, `community.webp`, `robots.txt`, and `sitemap.xml` into `dist/`; the root `functions/` directory is deployed as Pages Functions. To update the styles or app script, update their editable copies and synchronize the corresponding inline blocks in `index.html` in the same commit. Local static development requires no build step; visit counts are shown only on the production domain. The production D1 binding is `GCC365_STATS`. The database table is initialized with `CREATE TABLE IF NOT EXISTS pageviews (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0 CHECK (views >= 0)) WITHOUT ROWID;`.
+Production site: [gcc365.com](https://gcc365.com/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The build copies `index.html`, `404.html`, `style.css`, `app.js`, `community.webp`, `robots.txt`, and `sitemap.xml` into `dist/`; the root `functions/` directory is deployed as Pages Functions. To update the styles or app script, update their editable copies and synchronize the corresponding inline blocks in `index.html` in the same commit. Local static development requires no build step; visit counts are shown only on the production domain. The production D1 binding is `GCC365_STATS`. The database table is initialized with `CREATE TABLE IF NOT EXISTS pageviews (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0 CHECK (views >= 0)) WITHOUT ROWID;`.
 
 
 
