@@ -12,7 +12,7 @@ const KNOWN_PATHS = new Set([
   '/favicon.ico',
   '/api/visits',
   '/api/survey',
-  '/stats', '/logo.svg',
+  '/stats', '/logo.svg', '/contacts', '/publish', '/api/contacts', '/api/announce',
 ]);
 
 const NOT_FOUND_HTML = `<!doctype html>
