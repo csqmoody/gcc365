@@ -91,3 +91,5 @@ Contact: info@gcc365.com
 
 
 
+
+Survey stats: GET /api/survey?key=SURVEY_ADMIN_KEY (key set in Cloudflare Pages env vars).
