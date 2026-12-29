@@ -1,4 +1,4 @@
-# GCC365 · Grace Community Center / 恩典社区关怀中心
+# GCC365 · Grace Community Center 365 / 365恩典社区关怀中心
 
 
 
