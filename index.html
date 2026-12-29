@@ -110,7 +110,7 @@ function surveyHtml(){const i=idx();const svc=services.map(s=>'<label class="che
 const checks=(name,items)=>items.map(x=>'<label class="check"><input type="checkbox" name="'+name+'" value="'+x[0]+'"> '+x[1]+'</label>').join('');
 return '<p class="notice">'+t('surveyWarn')+'</p>'
 +'<label class="field">'+t('qName')+'<input type="text" id="svName" maxlength="80" autocomplete="name"></label>'
-+'<label class="field">'+t('qZip')+'<input type="text" id="svZip" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="91730"><small>'+t('zipHint')+'</small></label>'
++'<label class="field">'+t('qZip')+'<input type="text" id="svZip" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" placeholder="ZIP Code"><small>'+t('zipHint')+'</small></label>'
 +'<fieldset><legend>'+t('qServices')+'</legend>'+svc+'<label class="field">'+t('qOther')+'<input type="text" id="svOther" maxlength="200"></label></fieldset>'
 +'<fieldset><legend>'+t('qTop')+'</legend><div class="top3">'+[1,2,3].map(n=>'<select id="svTop'+n+'" aria-label="Top '+n+'"><option value="">'+n+'. '+t('topNone')+'</option></select>').join('')+'</div></fieldset>'
 +'<fieldset><legend>'+t('qLang')+'</legend>'+checks('svLang',[['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['en','English'],['other',t('qOther')]])+'</fieldset>'
