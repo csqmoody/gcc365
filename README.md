@@ -51,7 +51,7 @@ Open http://localhost:8000.
 - `index.html` — standalone deployed page with inlined style and script to avoid stale mixed-asset versions
 - `style.css` — synchronized editable copy of the inline responsive stylesheet
 - `app.js` — synchronized editable copy of inline language content, service directory, links and interactions
-- `community.webp` — archived previous illustration; not referenced by the current page
+- `community.webp, logo.svg` — archived previous illustration; not referenced by the current page
 - `functions/api/visits.js` — aggregate total and daily page views (Pacific time)
 - `functions/_middleware.js` — returns a real 404 page for unknown paths
 - `404.html` — not-found page (also served by the middleware)
