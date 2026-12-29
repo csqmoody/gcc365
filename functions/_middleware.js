@@ -9,6 +9,7 @@ const KNOWN_PATHS = new Set([
   '/community.webp',
   '/robots.txt',
   '/sitemap.xml',
+  '/44229cddb80b4a319d1fcb17e133966b.txt',
   '/favicon.ico',
   '/api/visits',
   '/api/survey',
