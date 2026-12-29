@@ -12,6 +12,7 @@ const KNOWN_PATHS = new Set([
   '/favicon.ico',
   '/api/visits',
   '/api/survey',
+  '/stats',
 ]);
 
 const NOT_FOUND_HTML = `<!doctype html>
