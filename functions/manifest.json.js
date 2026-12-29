@@ -1,0 +1,3 @@
+export async function onRequest() {
+  return new Response("{\"background_color\":\"#153f36\",\"description\":\"Grace Community Center 365\uff1a\u4e3a\u65b0\u79fb\u6c11\u53ca\u5bb6\u5ead\u6574\u7406\u52a0\u5dde\u751f\u6d3b\u8d44\u8baf\u4e0e\u5b98\u65b9\u8d44\u6e90\u8f6c\u4ecb\u3002\",\"display\":\"standalone\",\"icons\":[{\"purpose\":\"any\",\"sizes\":\"any\",\"src\":\"/logo.svg\",\"type\":\"image/svg+xml\"}],\"lang\":\"zh-Hans\",\"name\":\"GCC365 365\u6069\u5178\u793e\u533a\u5173\u6000\u4e2d\u5fc3\",\"scope\":\"/\",\"short_name\":\"GCC365\",\"start_url\":\"/\",\"theme_color\":\"#153f36\"}", { headers: { 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+}
