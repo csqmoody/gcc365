@@ -49,6 +49,7 @@ const official=[
  ['SAMHSA — Find Treatment','findtreatment.gov','https://findtreatment.gov/'],
  ['USA.gov','usa.gov','https://www.usa.gov/']
 ];
+const keywords={language:'英文 英语 翻译 口译 学英文 ESL English',dmv:'驾照 驾驶执照 考驾照 车牌 车辆登记 事故 车祸 修车 买车',health:'医保 医疗保险 看病 医生 医院 健康保险 Medi-Cal Covered California',tax:'报税 税表 退税 IRS 1040 W-2',documents:'绿卡 移民 证件 身份 工卡 护照 入籍 公民 律师',benefits:'福利 食品券 粮食券 现金补助 住房补贴 租房 低收入 CalFresh EBT',retirement:'退休 社安金 红蓝卡 Medicare 长者 老人 养老',tutoring:'孩子 儿童 补习 功课 阅读 小学',college:'大学 升学 高中 申请大学 奖学金 FAFSA',newcomer:'新移民 刚来 生活指南 银行 电话 租房 工作 找工作',mental:'心理 情绪 压力 焦虑 抑郁 辅导 关怀',community:'活动 社区 志愿者 义工 互助'};
 let lang='zh-Hans', category='all', selected=null;
 try{const l=localStorage.getItem('gcc365-lang');if(copy[l])lang=l}catch{}
 const t=k=>copy[lang][k]; const idx=()=>lang==='zh-Hans'?0:lang==='zh-Hant'?1:2;
@@ -56,7 +57,7 @@ const by=id=>document.getElementById(id);
 const categories=['life','health','finance','education','care'];
 const icons={life:'01',health:'02',finance:'03',education:'04',care:'05'};
 function renderCards(){
- const i=idx(),q=by('search').value.trim().toLowerCase(),result=services.filter(s=>(category==='all'||s[1]===category)&&(!q||s.slice(3).flat().join(' ').toLowerCase().includes(q)));
+ const i=idx(),q=by('search').value.trim().toLowerCase(),result=services.filter(s=>(category==='all'||s[1]===category)&&(!q||(s.slice(3).flat().join(' ')+' '+(keywords[s[0]]||'')).toLowerCase().includes(q)));
  const groups=categories.filter(k=>result.some(s=>s[1]===k)).map(k=>{const section=document.createElement('section');section.className='service-group';const heading=document.createElement('h3');heading.className='group-title';heading.textContent=t(k);const cards=document.createElement('div');cards.className='group-cards';for(const s of result.filter(s=>s[1]===k)){const b=document.createElement('button');b.className='service-card';b.type='button';b.innerHTML='<div><h4>'+s[3+i]+'</h4><p>'+s[6+i]+'</p><span class="status-tag">'+t('serviceStatus')+'</span><span class="learn">'+t('learn')+' <span aria-hidden="true">→</span></span></div>';b.addEventListener('click',()=>openDetail(s[0]));cards.append(b)}section.append(heading,cards);return section});
  by('cards').replaceChildren(...groups);by('empty').hidden=!!result.length;
 }
@@ -125,7 +126,7 @@ function render(){
 }
 document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{by('search').value='';setCategory(b.dataset.category);by('services').scrollIntoView({behavior:'smooth'});by('serviceHeading').focus({preventScroll:true})}));
 by('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('gcc365-lang',lang)}catch{} render()};
-by('search').oninput=renderCards;
+by('search').oninput=()=>{if(by('search').value.trim()&&category!=='all'){category='all';renderFilters()}renderCards()};
 by('menu').onclick=()=>{let open=by('nav').classList.toggle('open');by('menu').setAttribute('aria-expanded',String(open))};
 by('nav').addEventListener('click',()=>{by('nav').classList.remove('open');by('menu').setAttribute('aria-expanded','false')});
 by('close').onclick=()=>by('detail').close();
