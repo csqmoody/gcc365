@@ -125,10 +125,12 @@ if(!r.ok)throw new Error(r.status);
 f.innerHTML='<p class="notice" role="status">'+t('surveyThanks')+'</p>';f.dataset.done='1';}
 catch(_){err.textContent=t('surveyErrSend');by('svSubmit').disabled=false;}});}
 
+function showSection(id){document.querySelectorAll('main>section').forEach(sec=>{sec.classList.toggle('show',sec.id===id)});const el=by(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!by(id))return;if(id==='home'){document.querySelectorAll('main>section').forEach(sec=>sec.classList.remove('show'));window.scrollTo({top:0,behavior:'smooth'});e.preventDefault();return}const sec=by(id).closest('section');if(sec&&sec.id!=='home'){showSection(sec.id);e.preventDefault()}});
 function render(){
  document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)})}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';renderFilters();renderCards();renderSurvey();renderResources();if(selected)fillDetail(selected);
 }
-document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{by('search').value='';setCategory(b.dataset.category);by('services').scrollIntoView({behavior:'smooth'});by('serviceHeading').focus({preventScroll:true})}));
+document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{by('search').value='';setCategory(b.dataset.category);showSection('services');by('serviceHeading').focus({preventScroll:true})}));
 by('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('gcc365-lang',lang)}catch{} render()};
 by('search').oninput=()=>{if(by('search').value.trim()&&category!=='all'){category='all';renderFilters()}renderCards()};
 by('menu').onclick=()=>{let open=by('nav').classList.toggle('open');by('menu').setAttribute('aria-expanded',String(open))};

@@ -104,3 +104,7 @@ body{background:#f5f5f7!important}
 .nav-menu a{display:block;padding:12px 14px;border-radius:10px;font-size:17px;color:var(--ink);text-decoration:none}
 .nav-menu a:hover{background:#f0f2f4}
 @media(max-width:900px){.nav-drop{display:block}.nav-menu{position:static;display:block;box-shadow:none;border:0;padding:4px 0 4px 18px;min-width:0}}
+
+/* 首页精简（2026-12-29 用户要求）：只留首屏，其余板块经导航打开 */
+main>section:not(#home){display:none}
+main>section.show{display:block}
