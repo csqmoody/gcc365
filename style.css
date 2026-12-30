@@ -75,3 +75,13 @@ dialog::backdrop{background:rgba(26,36,32,.55)}
 .status-tag{display:inline-block;background:#f0f2f4!important;color:#3d454d!important;font-weight:700!important;font-size:16px!important;padding:8px 18px!important;border-radius:999px!important;border:0!important}
 .group-title{display:inline-block;background:#f0f2f4;color:#3d454d;font-weight:700;font-size:18px;padding:8px 18px;border-radius:999px}
 @media(max-width:640px){.lead{font-size:19px!important}}
+
+/* 彩色板块层（2026-12-29 用户定版，BBC 式独立色带） */
+.service-group{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 24px 24px;margin:28px 0;overflow:hidden}
+.service-group .group-title{display:block;margin:0 -24px 20px;padding:18px 24px;border-radius:0;background:#1f6b4a;color:#fff;font-size:28px;font-weight:800;line-height:1.25}
+.service-group[data-cat="life"] .group-title{background:linear-gradient(90deg,#174f36,#1f6b4a)}
+.service-group[data-cat="health"] .group-title{background:linear-gradient(90deg,#0f4c50,#14666b)}
+.service-group[data-cat="finance"] .group-title{background:linear-gradient(90deg,#243c52,#33526e)}
+.service-group[data-cat="education"] .group-title{background:linear-gradient(90deg,#6b4313,#8a5a1d)}
+.service-group[data-cat="care"] .group-title{background:linear-gradient(90deg,#443754,#5b4a68)}
+@media(max-width:640px){.service-group{padding:0 16px 16px}.service-group .group-title{margin:0 -16px 16px;padding:14px 16px;font-size:23px}}
