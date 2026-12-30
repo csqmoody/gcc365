@@ -108,3 +108,6 @@ body{background:#f5f5f7!important}
 /* 首页精简（2026-12-29 用户要求）：只留首屏，其余板块经导航打开 */
 main>section:not(#home){display:none}
 main>section.show{display:block}
+.hero-slogan{font-size:28px;font-weight:800;color:var(--green);letter-spacing:.08em;margin:26px 0 8px}
+.hero-welcome{font-size:19px;color:var(--ink);margin:0 0 14px}
+.hero-welcome a{color:var(--green);font-weight:700;text-decoration:none}
