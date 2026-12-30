@@ -316,3 +316,8 @@ nav a{transition:color var(--dur-fast) var(--ease-soft)}
 .toast .toast-icon{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#2e7d4f;color:#fff}
 .toast.error .toast-icon{background:#b3261e}
 @media(prefers-reduced-motion:reduce){.toast{transition:opacity .2s;transform:none}}
+
+/* Mobile menu: scrollable within viewport */
+@media(max-width:820px){
+ nav.open{max-height:calc(100dvh - 120px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:28px}
+}
