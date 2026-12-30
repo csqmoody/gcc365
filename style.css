@@ -65,3 +65,13 @@ dialog{border-radius:var(--radius-l)}
 dialog::backdrop{background:rgba(26,36,32,.55)}
 .survey-form fieldset{border-radius:var(--radius-m)}
 .survey-form input[type=text],.survey-form textarea,.survey-form select{border-radius:var(--radius-s);min-height:48px}
+
+/* 标题层次 + 灰底标签层（2026-12-29 用户定版，源自测试版） */
+.hero h1,h1{font-size:clamp(48px,8.5vw,80px)!important;font-weight:800!important;line-height:1.15!important;letter-spacing:-.01em}
+.lead{font-size:20px!important;font-weight:400!important;color:var(--muted)!important;line-height:1.8!important;max-width:38em}
+.section h2,.section-head h2,h2{font-size:clamp(34px,4.4vw,46px)!important;font-weight:800!important;line-height:1.2!important}
+.section-intro{font-size:18px!important;color:var(--muted)!important;line-height:1.8!important}
+.service-card h4,.cards h3,.group-cards h4{font-size:21px!important;font-weight:700!important;line-height:1.35!important}
+.status-tag{display:inline-block;background:#f0f2f4!important;color:#3d454d!important;font-weight:700!important;font-size:16px!important;padding:8px 18px!important;border-radius:999px!important;border:0!important}
+.group-title{display:inline-block;background:#f0f2f4;color:#3d454d;font-weight:700;font-size:18px;padding:8px 18px;border-radius:999px}
+@media(max-width:640px){.lead{font-size:19px!important}}
