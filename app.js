@@ -23,8 +23,7 @@ Object.assign(copy['zh-Hans'],{
  aboutName:'GCC365 · 365恩典社区关怀中心（Grace Community Center 365）',
  aboutPos:'本中心面向华裔家庭，提供社区资讯与资源转介：把官方要求和办事入口整理成中文说明，协助家庭了解流程，并在需要时转介至专业机构。',
  aboutSvc:'现行服务方向包括：语言与翻译、DMV 与车辆维修事故处理、保险基础资讯、税务教育、高中毕业升学资讯、新移民生活指南、心理健康教育与转介、儿童学习支持（筹备中）与社区关怀。',
- surveyIntro:'本调查用于了解华裔家庭最需要的服务，帮助我们决定筹备的优先顺序。姓名可选填，可匿名提交；请勿填写身份证件号码、社安号、银行或医疗信息。回答仅用于服务筹备统计，如留下联系方式，我们只会用于活动与服务通知；可随时发邮件要求删除。',
- contactSafe:'安全提醒：请勿通过普通邮件发送身份证件、社安号、医疗记录或银行卡资料。紧急情况请拨打 911；心理危机可拨打或短信 988。'
+ surveyIntro:'本调查用于了解华裔家庭最需要的服务，帮助我们决定筹备的优先顺序。姓名可选填，可匿名提交；请勿填写身份证件号码、社安号、银行或医疗信息。回答仅用于服务筹备统计，如留下联系方式，我们只会用于活动与服务通知；可随时发邮件要求删除。'
 });
 Object.assign(copy['zh-Hant'],{
  eventDir1:'生活資訊講座',eventDir1d:'圍繞駕照、保險、報稅、升學等日常主題的資訊分享，籌備中。',
@@ -39,8 +38,7 @@ Object.assign(copy['zh-Hant'],{
  aboutName:'GCC365 · 365恩典社區關懷中心（Grace Community Center 365）',
  aboutPos:'本中心面向華裔家庭，提供社區資訊與資源轉介：把官方要求和辦事入口整理成中文說明，協助家庭了解流程，並在需要時轉介至專業機構。',
  aboutSvc:'現行服務方向包括：語言與翻譯、DMV 與車輛維修事故處理、保險基礎資訊、稅務教育、高中畢業升學資訊、新移民生活指南、心理健康教育與轉介、兒童學習支持（籌備中）與社區關懷。',
- surveyIntro:'本調查用於了解華裔家庭最需要的服務，幫助我們決定籌備的優先順序。姓名可選填，可匿名提交；請勿填寫身分證件號碼、社安號、銀行或醫療資訊。回答僅用於服務籌備統計，如留下聯絡方式，我們只會用於活動與服務通知；可隨時發電郵要求刪除。',
- contactSafe:'安全提醒：請勿透過普通電郵傳送身分證件、社安號、醫療紀錄或銀行卡資料。緊急情況請撥打 911；心理危機可撥打或簡訊 988。'
+ surveyIntro:'本調查用於了解華裔家庭最需要的服務，幫助我們決定籌備的優先順序。姓名可選填，可匿名提交；請勿填寫身分證件號碼、社安號、銀行或醫療資訊。回答僅用於服務籌備統計，如留下聯絡方式，我們只會用於活動與服務通知；可隨時發電郵要求刪除。'
 });
 Object.assign(copy['en'],{
  eventDir1:'Information sessions',eventDir1d:'Sessions on everyday topics such as driver licenses, insurance, taxes and college admissions — in planning.',
@@ -55,8 +53,7 @@ Object.assign(copy['en'],{
  aboutName:'GCC365 · Grace Community Center 365',
  aboutPos:'We serve Chinese American families with community information and referrals: official requirements and entry points explained in Chinese, with referrals to professional organizations when needed.',
  aboutSvc:'Current service areas: language assistance, DMV and vehicle repair/collision guidance, insurance basics, tax education, college admissions information, newcomer life guidance, mental health education and referrals, children’s learning support (in planning), and community care.',
- surveyIntro:'This survey helps us understand what Chinese American families need most so we can set planning priorities. Your name is optional and you may submit anonymously. Please do not enter ID numbers, Social Security numbers, or banking or medical information. Responses are used only for service-planning statistics; if you leave contact information, it will be used only for activity and service notices, and you may email us anytime to request deletion.',
- contactSafe:'Safety reminder: please do not send identity documents, Social Security numbers, medical records or card details by ordinary email. In an emergency call 911; for a mental health crisis call or text 988.'
+ surveyIntro:'This survey helps us understand what Chinese American families need most so we can set planning priorities. Your name is optional and you may submit anonymously. Please do not enter ID numbers, Social Security numbers, or banking or medical information. Responses are used only for service-planning statistics; if you leave contact information, it will be used only for activity and service notices, and you may email us anytime to request deletion.'
 });
 const allServices=[
  ['language','life','文','语言与翻译','語言與翻譯','Language assistance','日常沟通、英文学习与公共资讯阅读。','日常溝通、英文學習與公共資訊閱讀。','Everyday communication, English learning and understanding public information.',['日常英文学习资源','英文信件与一般表格阅读','口译及翻译资源转介'],['日常英文學習資源','英文信件與一般表格閱讀','口譯及翻譯資源轉介'],['Everyday English learning resources','Reading letters and general forms','Interpretation and translation referrals']],
