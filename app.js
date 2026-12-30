@@ -126,7 +126,7 @@ function renderCards(){
  const groups=categories.filter(k=>result.some(s=>s[1]===k)).map(k=>{const section=document.createElement('section');section.className='service-group';section.dataset.cat=k;const heading=document.createElement('h3');heading.className='group-title';heading.textContent=t(k);const cards=document.createElement('div');cards.className='group-cards';for(const s of result.filter(s=>s[1]===k)){const b=document.createElement('button');b.className='service-card';b.type='button';b.innerHTML='<div><h4>'+s[3+i]+'</h4><p>'+s[6+i]+'</p><span class="status-tag">'+t('serviceStatus')+'</span><span class="learn">'+t('learn')+' <span aria-hidden="true">→</span></span></div>';b.addEventListener('click',()=>openDetail(s[0]));cards.append(b)}section.append(heading,cards);return section});
  by('cards').replaceChildren(...groups);by('empty').hidden=!!result.length;
 }
-function setCategory(k){category=k;renderFilters();renderCards()}
+function setCategory(k){category=k;document.body.classList.add('anim-cards');clearTimeout(window._animT);window._animT=setTimeout(()=>document.body.classList.remove('anim-cards'),750);renderFilters();renderCards()}
 function renderFilters(){by('filters').replaceChildren(...['all',...categories].map(k=>{const b=document.createElement('button');b.type='button';b.textContent=t(k);b.classList.toggle('active',k===category);b.setAttribute('aria-pressed',String(k===category));b.onclick=()=>setCategory(k);return b}))}
 function renderResources(){const groups=[['resourceLife',[0,1,2,3,4,28,9,25,22]],['resourceHealth',[5,23,24,10,11,8,20,21,26]],['resourceFinance',[27,6,7,12,13,14,15,16,17]],['resourceEducation',[18,19]]];by('links').replaceChildren(...groups.map(([k,items])=>{const details=document.createElement('details');details.className='resource-group';details.open=true;const summary=document.createElement('summary');summary.textContent=t(k);const list=document.createElement('div');list.className='resource-links';for(const index of items){const [n,d,u]=official[index];const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=n;const small=document.createElement('small');small.textContent=d;a.append(small);list.append(a)}details.append(summary,list);return details}))}
 const serviceWho={
@@ -180,30 +180,51 @@ if(!svcs.length){err.textContent=t('surveyErrServices');return;}
 if(!by('svConsent').checked){err.textContent=t('surveyErrConsent');return;}
 const vals=name=>[...document.querySelectorAll('input[name='+name+']:checked')].map(x=>x.value);
 const payload={name:by('svName').value,zip,services:svcs,top3:[1,2,3].map(n=>by('svTop'+n).value).filter(Boolean),other:by('svOther').value,languages:vals('svLang'),barriers:vals('svBarrier'),times:vals('svTime'),contact:by('svContact').value,notify:by('svNotify').checked,volunteer:(document.querySelector('input[name=svVol]:checked')||{}).value||'',volunteerNote:by('svVolNote').value,note:by('svNote').value,consent:true,website:by('svWebsite').value,lang:language};
-by('svSubmit').disabled=true;
+by('svSubmit').disabled=true;by('svSubmit').classList.add('waiting');
 try{const r=await fetch('/api/survey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
 if(!r.ok)throw new Error(r.status);
 f.innerHTML='<p class="notice" role="status">'+t('surveyThanks')+'</p>';f.dataset.done='1';}
-catch(_){err.textContent=t('surveyErrSend');by('svSubmit').disabled=false;}});}
+catch(_){err.textContent=t('surveyErrSend');by('svSubmit').disabled=false;by('svSubmit').classList.remove('waiting');}});}
 
 function showSection(id){document.querySelectorAll('main>section').forEach(sec=>{sec.classList.toggle('show',sec.id===id)});const el=by(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!by(id))return;if(id==='home'){document.querySelectorAll('main>section').forEach(sec=>sec.classList.remove('show'));window.scrollTo({top:0,behavior:'smooth'});e.preventDefault();return}const sec=by(id).closest('section');if(sec&&sec.id!=='home'){showSection(sec.id);e.preventDefault()}});
 function render(){
- document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)})}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';renderFilters();renderCards();renderSurvey();renderResources();if(selected)fillDetail(selected);
+ document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)})}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';renderFilters();renderCards();renderSurvey();renderResources();if(selected)fillDetail(selected);splitHero();
 }
 document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{by('search').value='';setCategory(b.dataset.category);showSection('services');by('serviceHeading').focus({preventScroll:true})}));
 by('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('gcc365-lang',lang)}catch{} render()};
-by('search').oninput=()=>{if(by('search').value.trim()&&category!=='all'){category='all';renderFilters()}renderCards()};
+by('search').oninput=()=>{document.body.classList.remove('anim-cards');if(by('search').value.trim()&&category!=='all'){category='all';renderFilters()}renderCards()};
 by('menu').onclick=()=>{let open=by('nav').classList.toggle('open');by('menu').setAttribute('aria-expanded',String(open))};
 by('nav').addEventListener('click',()=>{by('nav').classList.remove('open');by('menu').setAttribute('aria-expanded','false')});
 by('close').onclick=()=>by('detail').close();
 by('detailContact').onclick=()=>by('detail').close();
 by('detailHome').onclick=()=>by('detail').close();
 by('detail').addEventListener('click',e=>{if(e.target===by('detail'))by('detail').close()});
-by('copy').onclick=async()=>{try{await navigator.clipboard.writeText('info@gcc365.com');by('copyStatus').textContent=t('copied')}catch{by('copyStatus').textContent=t('copyFail')}};
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText('info@gcc365.com');by('copyStatus').textContent=t('copied');const b=by('copy');b.innerHTML='<span class="tick" aria-hidden="true">✓</span> '+t('copied');clearTimeout(window._copyT);window._copyT=setTimeout(()=>{b.textContent=t('copy')},2200)}catch{by('copyStatus').textContent=t('copyFail')}};
 render();
 
 
 
 
 addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('scrolled',scrollY>40)},{passive:true});
+
+/* React Bits 式标题逐字入场：仅首次加载动画，切换语言只重排不重播 */
+var _heroPlayed=false;
+function splitHero(){
+  const h=document.querySelector('.hero h1');if(!h)return;
+  const text=h.textContent.trim();if(!text)return;
+  h.setAttribute('aria-label',text);
+  const latin=/^[A-Za-z]/.test(text);
+  const parts=latin?text.split(/(\s+)/):[...text];
+  h.innerHTML='';let i=0;
+  parts.forEach(part=>{
+    if(!part)return;
+    const sp=document.createElement('span');
+    sp.className='ch'+(/^\s+$/.test(part)?' sp':'');
+    sp.setAttribute('aria-hidden','true');
+    sp.style.setProperty('--i',i++);
+    sp.textContent=/^\s+$/.test(part)?'\u00a0':part;
+    h.append(sp);
+  });
+  if(_heroPlayed)h.classList.add('no-anim');else{_heroPlayed=true;h.classList.remove('no-anim')}
+}

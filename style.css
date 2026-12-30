@@ -221,3 +221,75 @@ dialog li{margin:8px 0;line-height:var(--lh-body)}
   .find-panel h2{white-space:normal}
   .hero h1{letter-spacing:0}
 }
+
+/* ===== 动效层（2026-12-29：8 库学习后原生实现）=====
+   Bézier Easing 令牌：ease-out 起步快减速柔；ease-spring 轻微过冲近似 Motion/Animate UI 弹簧（克制版，年长读者友好） */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --ease-spring:cubic-bezier(.34,1.3,.64,1);
+  --dur-fast:.18s; --dur:.32s; --dur-slow:.55s;
+}
+/* Liquid Glass（只学毛玻璃，折射 Safari 不可见）：页眉毛玻璃，滚动加深 */
+header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);transition:background var(--dur) var(--ease-soft),box-shadow var(--dur) var(--ease-soft)}
+header.scrolled{background:rgba(255,255,255,.94);box-shadow:0 6px 24px rgba(58,35,23,.08)}
+.language-bar{background:rgba(253,246,236,.7)}
+/* React Bits：首屏极低速柔光底图，不抢戏 */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20%;pointer-events:none;
+  background:radial-gradient(42% 55% at 18% 30%,rgba(196,154,86,.16),transparent 70%),radial-gradient(38% 50% at 85% 75%,rgba(131,54,10,.10),transparent 70%);
+  animation:heroGlow 26s var(--ease-soft) infinite alternate}
+@keyframes heroGlow{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+.hero-grid{position:relative;z-index:1}
+/* React Bits：大标题逐字入场（一次、低速） */
+.hero h1 .ch{display:inline-block;animation:chIn .7s var(--ease-out) both;animation-delay:calc(var(--i,0)*55ms)}
+.hero h1 .ch.sp{width:.32em}
+.hero h1.no-anim .ch{animation:none}
+@keyframes chIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+/* Motion 布局感：板块切换淡入上移 */
+main>section.show{animation:sectionIn var(--dur-slow) var(--ease-out) both}
+@keyframes sectionIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Motion：筛选切换时卡片错峰入场（仅分类切换触发，搜索输入不触发） */
+body.anim-cards .group-cards .service-card{animation:cardIn .5s var(--ease-out) both}
+body.anim-cards .group-cards .service-card:nth-child(2){animation-delay:.05s}
+body.anim-cards .group-cards .service-card:nth-child(3){animation-delay:.1s}
+body.anim-cards .group-cards .service-card:nth-child(4){animation-delay:.15s}
+body.anim-cards .group-cards .service-card:nth-child(n+5){animation-delay:.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* Motion/Animate UI：下拉菜单弹簧展开 */
+@media(min-width:901px){
+  .nav-menu{display:block;opacity:0;visibility:hidden;transform:translateY(6px) scale(.97);transform-origin:top left;
+    transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur) var(--ease-spring),visibility 0s linear var(--dur)}
+  .nav-drop:hover .nav-menu,.nav-drop:focus-within .nav-menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+}
+/* 弹窗入场弹簧 + 背幕淡入 */
+dialog[open]{animation:dialogIn .45s var(--ease-spring) both}
+dialog::backdrop{animation:fadeIn .3s var(--ease-soft) both}
+@keyframes dialogIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* Animate UI/Magic UI：按钮按压回弹、卡片悬停浮起 */
+.button,.filters button,.language-switch button,.find-list button,.service-card,.contact-links a,.resource-links a{
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-soft),color var(--dur-fast) var(--ease-soft),box-shadow var(--dur) var(--ease-out)}
+.button:active,.filters button:active{transform:scale(.97)}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(58,35,23,.12)}
+.find-list button .arrow{transition:transform var(--dur) var(--ease-out)}
+.find-list button:hover .arrow{transform:translateX(4px)}
+nav a{transition:color var(--dur-fast) var(--ease-soft)}
+/* Magic UI：复制成功对勾微交互 */
+.copy .tick{display:inline-block;animation:tickIn .4s var(--ease-spring) both}
+@keyframes tickIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+/* Animate UI：问卷提交等待态（转圈，文字不偏移） */
+#svSubmit.waiting{opacity:.75;pointer-events:none}
+#svSubmit.waiting::after{content:"";display:inline-block;width:16px;height:16px;margin-left:10px;vertical-align:-3px;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* NumberFlow：页脚计数逐位滚动，数字等宽对齐 */
+.visit-stats strong{font-variant-numeric:tabular-nums}
+.nf{display:inline-flex;overflow:hidden;height:1.2em;line-height:1.2;vertical-align:bottom}
+.nf-col{display:flex;flex-direction:column;transition:transform .9s var(--ease-out)}
+.nf-col span{height:1.2em;line-height:1.2;text-align:center}
+/* 无障碍：减少动态时全部关闭 */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero h1 .ch{opacity:1;transform:none;filter:none}
+}
