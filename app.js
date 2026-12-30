@@ -24,8 +24,6 @@ Object.assign(copy['zh-Hans'],{
  aboutPos:'本中心面向华裔家庭，提供社区资讯与资源转介：把官方要求和办事入口整理成中文说明，协助家庭了解流程，并在需要时转介至专业机构。',
  aboutSvc:'现行服务方向包括：语言与翻译、DMV 与车辆维修事故处理、保险基础资讯、税务教育、高中毕业升学资讯、新移民生活指南、心理健康教育与转介、儿童学习支持（筹备中）与社区关怀。',
  surveyIntro:'本调查用于了解华裔家庭最需要的服务，帮助我们决定筹备的优先顺序。姓名可选填，可匿名提交；请勿填写身份证件号码、社安号、银行或医疗信息。回答仅用于服务筹备统计，如留下联系方式，我们只会用于活动与服务通知；可随时发邮件要求删除。',
- contactArea:'服务地区：Rancho Cucamonga 及周边南加州社区。',
- contactPlace:'本中心尚无固定办公地点，暂以电话和邮箱联系；具体安排请先联系确认。',
  contactSafe:'安全提醒：请勿通过普通邮件发送身份证件、社安号、医疗记录或银行卡资料。紧急情况请拨打 911；心理危机可拨打或短信 988。'
 });
 Object.assign(copy['zh-Hant'],{
@@ -42,8 +40,6 @@ Object.assign(copy['zh-Hant'],{
  aboutPos:'本中心面向華裔家庭，提供社區資訊與資源轉介：把官方要求和辦事入口整理成中文說明，協助家庭了解流程，並在需要時轉介至專業機構。',
  aboutSvc:'現行服務方向包括：語言與翻譯、DMV 與車輛維修事故處理、保險基礎資訊、稅務教育、高中畢業升學資訊、新移民生活指南、心理健康教育與轉介、兒童學習支持（籌備中）與社區關懷。',
  surveyIntro:'本調查用於了解華裔家庭最需要的服務，幫助我們決定籌備的優先順序。姓名可選填，可匿名提交；請勿填寫身分證件號碼、社安號、銀行或醫療資訊。回答僅用於服務籌備統計，如留下聯絡方式，我們只會用於活動與服務通知；可隨時發電郵要求刪除。',
- contactArea:'服務地區：Rancho Cucamonga 及周邊南加州社區。',
- contactPlace:'本中心尚無固定辦公地點，暫以電話和電郵聯絡；具體安排請先聯絡確認。',
  contactSafe:'安全提醒：請勿透過普通電郵傳送身分證件、社安號、醫療紀錄或銀行卡資料。緊急情況請撥打 911；心理危機可撥打或簡訊 988。'
 });
 Object.assign(copy['en'],{
@@ -60,8 +56,6 @@ Object.assign(copy['en'],{
  aboutPos:'We serve Chinese American families with community information and referrals: official requirements and entry points explained in Chinese, with referrals to professional organizations when needed.',
  aboutSvc:'Current service areas: language assistance, DMV and vehicle repair/collision guidance, insurance basics, tax education, college admissions information, newcomer life guidance, mental health education and referrals, children’s learning support (in planning), and community care.',
  surveyIntro:'This survey helps us understand what Chinese American families need most so we can set planning priorities. Your name is optional and you may submit anonymously. Please do not enter ID numbers, Social Security numbers, or banking or medical information. Responses are used only for service-planning statistics; if you leave contact information, it will be used only for activity and service notices, and you may email us anytime to request deletion.',
- contactArea:'Service area: Rancho Cucamonga and surrounding Southern California communities.',
- contactPlace:'We do not yet have a fixed office location. Please reach us by phone or email, and confirm arrangements with us first.',
  contactSafe:'Safety reminder: please do not send identity documents, Social Security numbers, medical records or card details by ordinary email. In an emergency call 911; for a mental health crisis call or text 988.'
 });
 const allServices=[
