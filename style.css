@@ -304,7 +304,7 @@ nav a{transition:color var(--dur-fast) var(--ease-soft)}
 
 /* Hero organization name */
 .hero-org{margin:0 0 26px}
-.hero-org-zh{display:block;font-family:Georgia,"Noto Serif SC","Songti SC","STSong",serif;font-size:clamp(34px,4.6vw,54px);font-weight:800;line-height:1.25;letter-spacing:.04em;color:var(--dark)}
-.hero-org-en{display:block;margin-top:10px;font-size:clamp(15px,1.6vw,19px);font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--teal)}
-.hero-org-en:after{content:"";display:block;width:72px;height:3px;margin-top:16px;background:var(--gold);border-radius:2px}
+.hero-org-zh{display:block;font-family:Georgia,"Noto Serif SC","Songti SC","STSong",serif;font-size:clamp(34px,4.6vw,54px);font-weight:800;line-height:1.25;letter-spacing:.04em;color:#4a2c14}
+.hero-org-en{display:block;margin-top:10px;font-size:clamp(15px,1.6vw,19px);font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#8a5a00}
+.hero-org-en:after{content:"";display:block;width:84px;height:4px;margin-top:16px;background:#c9971c;border-radius:2px}
 @media(max-width:820px){.hero-org{margin-bottom:20px}.hero-org-en{letter-spacing:.22em}}
