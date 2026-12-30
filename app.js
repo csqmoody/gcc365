@@ -174,8 +174,8 @@ const payload={name:by('svName').value,zip,services:svcs,top3:[1,2,3].map(n=>by(
 by('svSubmit').disabled=true;by('svSubmit').classList.add('waiting');
 try{const r=await fetch('/api/survey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
 if(!r.ok)throw new Error(r.status);
-f.innerHTML='<p class="notice" role="status">'+t('surveyThanks')+'</p>';f.dataset.done='1';}
-catch(_){err.textContent=t('surveyErrSend');by('svSubmit').disabled=false;by('svSubmit').classList.remove('waiting');}});}
+f.innerHTML='<p class="notice" role="status">'+t('surveyThanks')+'</p>';toast(t('surveyThanks'));f.dataset.done='1';}
+catch(_){err.textContent=t('surveyErrSend');toast(t('surveyErrSend'),'error');by('svSubmit').disabled=false;by('svSubmit').classList.remove('waiting');}});}
 
 function showSection(id){document.querySelectorAll('main>section').forEach(sec=>{sec.classList.toggle('show',sec.id===id)});const el=by(id);if(el)el.scrollIntoView({behavior:'smooth'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!by(id))return;if(id==='home'){document.querySelectorAll('main>section').forEach(sec=>sec.classList.remove('show'));window.scrollTo({top:0,behavior:'smooth'});e.preventDefault();return}const sec=by(id).closest('section');if(sec&&sec.id!=='home'){showSection(sec.id);e.preventDefault()}});
@@ -191,7 +191,7 @@ by('close').onclick=()=>by('detail').close();
 by('detailContact').onclick=()=>by('detail').close();
 by('detailHome').onclick=()=>by('detail').close();
 by('detail').addEventListener('click',e=>{if(e.target===by('detail'))by('detail').close()});
-by('copy').onclick=async()=>{try{await navigator.clipboard.writeText('info@gcc365.com');by('copyStatus').textContent=t('copied');const b=by('copy');b.innerHTML='<span class="tick" aria-hidden="true">✓</span> '+t('copied');clearTimeout(window._copyT);window._copyT=setTimeout(()=>{b.textContent=t('copy')},2200)}catch{by('copyStatus').textContent=t('copyFail')}};
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText('info@gcc365.com');by('copyStatus').textContent=t('copied');toast(t('copied')+' · info@gcc365.com');const b=by('copy');b.innerHTML='<span class="tick" aria-hidden="true">✓</span> '+t('copied');clearTimeout(window._copyT);window._copyT=setTimeout(()=>{b.textContent=t('copy')},2200)}catch{by('copyStatus').textContent=t('copyFail');toast(t('copyFail'),'error')}};
 render();
 
 
@@ -219,3 +219,15 @@ function splitHero(){
   });
   if(_heroPlayed)h.classList.add('no-anim');else{_heroPlayed=true;h.classList.remove('no-anim')}
 }
+
+/* Sonner-style toast: toast(message, type) */
+window.toast=function(message,type){
+ let stack=document.querySelector('.toast-stack');
+ if(!stack){stack=document.createElement('div');stack.className='toast-stack';stack.setAttribute('aria-live','polite');document.body.appendChild(stack);}
+ const el=document.createElement('div');el.className='toast'+(type==='error'?' error':'');el.setAttribute('role','status');
+ el.innerHTML='<span class="toast-icon" aria-hidden="true">'+(type==='error'?'!':'✓')+'</span><span></span>';
+ el.lastChild.textContent=message;stack.appendChild(el);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+ setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400);},5000);
+ el.onclick=()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400);};
+};

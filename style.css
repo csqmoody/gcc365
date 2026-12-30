@@ -308,3 +308,11 @@ nav a{transition:color var(--dur-fast) var(--ease-soft)}
 .hero-org-en{display:block;margin-top:10px;font-size:clamp(15px,1.6vw,19px);font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#8a5a00}
 .hero-org-en:after{content:"";display:block;width:84px;height:4px;margin-top:16px;background:#c9971c;border-radius:2px}
 @media(max-width:820px){.hero-org{margin-bottom:20px}.hero-org-en{letter-spacing:.22em}}
+
+/* Sonner-style toast notifications (native implementation) */
+.toast-stack{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(92vw,440px);pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#2e1c10;color:#fff7ea;font-size:16px;font-weight:600;line-height:1.5;padding:14px 20px;border-radius:12px;box-shadow:0 14px 38px rgba(46,28,16,.32);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .35s cubic-bezier(.21,1.02,.73,1),transform .45s cubic-bezier(.21,1.4,.73,1)}
+.toast.show{opacity:1;transform:none}
+.toast .toast-icon{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#2e7d4f;color:#fff}
+.toast.error .toast-icon{background:#b3261e}
+@media(prefers-reduced-motion:reduce){.toast{transition:opacity .2s;transform:none}}
