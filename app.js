@@ -233,6 +233,7 @@ function splitHero(){
   h.innerHTML='';let i=0;
   parts.forEach(part=>{
     if(!part)return;
+    if(part==='\n'){h.append(document.createElement('br'));return}
     const sp=document.createElement('span');
     sp.className='ch'+(/^\s+$/.test(part)?' sp':'');
     sp.setAttribute('aria-hidden','true');
