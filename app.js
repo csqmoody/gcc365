@@ -118,9 +118,9 @@ const by=id=>document.getElementById(id);
 const categories=['life','health','finance','education','care'];
 const icons={life:'01',health:'02',finance:'03',education:'04',care:'05'};
 /* ===== 服务区 v5 设计（2026-12-31 Victor 批准上正式站）：查找面板/药丸计数/预览卡/高亮/同类切换/简化行动带 ===== */
-Object.assign(copy['zh-Hans'],{svcCount:'共 {n} 项服务',clearSearch:'清除搜索',related:'同类别其他服务',callUs:'电话咨询',applyShort:'在线申请表',helpTitle:'需要帮助？',helpDesc:'致电 (909) 818-0083，或在线填写申请表，我们会与您确认。'});
-Object.assign(copy['zh-Hant'],{svcCount:'共 {n} 項服務',clearSearch:'清除搜尋',related:'同類別其他服務',callUs:'電話諮詢',applyShort:'線上申請表',helpTitle:'需要協助？',helpDesc:'致電 (909) 818-0083，或線上填寫申請表，我們會與您確認。'});
-Object.assign(copy['en'],{svcCount:'{n} services',clearSearch:'Clear search',related:'Other services in this category',callUs:'Call us',applyShort:'Apply online',helpTitle:'Need help?',helpDesc:'Call (909) 818-0083 or apply online, and we will confirm with you.'});
+Object.assign(copy['zh-Hans'],{svcCount:'共 {n} 项服务',clearSearch:'清除搜索',related:'同类别其他服务',callUs:'电话咨询'});
+Object.assign(copy['zh-Hant'],{svcCount:'共 {n} 項服務',clearSearch:'清除搜尋',related:'同類別其他服務',callUs:'電話諮詢'});
+Object.assign(copy['en'],{svcCount:'{n} services',clearSearch:'Clear search',related:'Other services in this category',callUs:'Call us'});
 const SVC_ICONS={
  language:'<path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M6 8.5c1.2 2.8 3.6 5.2 6.5 6.5"/><path d="m13 21 4.5-10L22 21M14.8 17h5.4"/>',
  dmv:'<path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="18.5" r="1.8"/><circle cx="16.5" cy="18.5" r="1.8"/>',
@@ -174,7 +174,6 @@ function renderCards(){
  const ea=by('emptyActions');
  if(ea&&!result.length){ea.innerHTML='';const cb=document.createElement('button');cb.type='button';cb.textContent=t('clearSearch');cb.onclick=()=>{by('search').value='';category='all';syncQuery();renderFilters();renderCards();by('search').focus()};ea.append(cb);HOT_WORDS.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='ehot';b.textContent=h.label[i];b.onclick=()=>{by('search').value=h.q[i];category='all';syncQuery();renderFilters();renderCards()};ea.append(b)})}
 }
-function renderActionBand(){const ab=by('applyBand');if(ab)ab.href=applyUrl()}
 function setCategory(k){category=k;syncQuery();document.body.classList.add('anim-cards');clearTimeout(window._animT);window._animT=setTimeout(()=>document.body.classList.remove('anim-cards'),750);renderFilters();renderCards()}
 
 /* ===== 热门查找词（2026-12-31 测试版新增）：标签与实际搜索词分离，三语同步 ===== */
@@ -272,7 +271,7 @@ function applyHash(){const id=location.hash.slice(1);if(!id)return;const el=by(i
 window.addEventListener('hashchange',applyHash);
 window.addEventListener('popstate',applyHash);
 function render(){
- document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)});{const a=document.createElement('a');a.href=applyUrl();a.textContent=t('navApply');a.className='nav-apply';nm.append(a)}}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';{const al=by('applyLink');if(al)al.href=applyUrl()}renderFilters();renderHotWords();renderCards();renderActionBand();renderSurvey();renderResources();if(selected)fillDetail(selected);splitHero();
+ document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)});{const a=document.createElement('a');a.href=applyUrl();a.textContent=t('navApply');a.className='nav-apply';nm.append(a)}}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';{const al=by('applyLink');if(al)al.href=applyUrl()}renderFilters();renderHotWords();renderCards();renderSurvey();renderResources();if(selected)fillDetail(selected);splitHero();
 }
 document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{by('search').value='';setCategory(b.dataset.category);showSection('services');by('serviceHeading').focus({preventScroll:true})}));
 by('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('gcc365-lang',lang)}catch{} render()};
