@@ -117,12 +117,65 @@ const t=k=>copy[lang][k]; const idx=()=>lang==='zh-Hans'?0:lang==='zh-Hant'?1:2;
 const by=id=>document.getElementById(id);
 const categories=['life','health','finance','education','care'];
 const icons={life:'01',health:'02',finance:'03',education:'04',care:'05'};
+/* ===== 服务区 v5 设计（2026-12-31 Victor 批准上正式站）：查找面板/药丸计数/预览卡/高亮/同类切换/简化行动带 ===== */
+Object.assign(copy['zh-Hans'],{svcCount:'共 {n} 项服务',clearSearch:'清除搜索',related:'同类别其他服务',callUs:'电话咨询',applyShort:'在线申请表',helpTitle:'需要帮助？',helpDesc:'致电 (909) 818-0083，或在线填写申请表，我们会与您确认。'});
+Object.assign(copy['zh-Hant'],{svcCount:'共 {n} 項服務',clearSearch:'清除搜尋',related:'同類別其他服務',callUs:'電話諮詢',applyShort:'線上申請表',helpTitle:'需要協助？',helpDesc:'致電 (909) 818-0083，或線上填寫申請表，我們會與您確認。'});
+Object.assign(copy['en'],{svcCount:'{n} services',clearSearch:'Clear search',related:'Other services in this category',callUs:'Call us',applyShort:'Apply online',helpTitle:'Need help?',helpDesc:'Call (909) 818-0083 or apply online, and we will confirm with you.'});
+const SVC_ICONS={
+ language:'<path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9.5M6 8.5c1.2 2.8 3.6 5.2 6.5 6.5"/><path d="m13 21 4.5-10L22 21M14.8 17h5.4"/>',
+ dmv:'<path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v3h-2.5M4 19h2.5"/><circle cx="7.5" cy="18.5" r="1.8"/><circle cx="16.5" cy="18.5" r="1.8"/>',
+ health:'<path d="M12 21C7 16.8 4 13.6 4 9.9A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8 3.9c0 3.7-3 6.9-8 11.1Z"/><path d="M12 9v6M9 12h6"/>',
+ tax:'<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ tutoring:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ college:'<path d="m12 4 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/>',
+ newcomer:'<path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V21h13V9.5M10 21v-6h4v6"/>',
+ mental:'<path d="M12 21c-4-3.2-7-6.1-7-10a7 7 0 0 1 14 0c0 3.9-3 6.8-7 10Z"/><path d="M12 21V11"/><path d="M12 13c-1.8.2-3-.8-3.4-2.6C10.4 10.2 11.7 11.2 12 13Zm0-2c1.8.2 3-.8 3.4-2.6C13.6 8.2 12.3 9.2 12 11Z"/>',
+ community:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.3 3.7 1.9 4.1 4.3"/>'
+};
+const escHtml=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hlText(text){
+ const raw=by('search').value.trim();if(!raw)return escHtml(text);
+ const variants=[...new Set([raw,norm(raw)])].filter(Boolean);
+ let out=escHtml(text);
+ for(const v of variants){const ev=escHtml(v).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');out=out.replace(new RegExp('('+ev+')','gi'),'<mark>$1</mark>')}
+ return out;
+}
+let svcRevealed=false,lastTrigger=null;
+function syncQuery(){
+ try{const u=new URL(location.href);const q=by('search').value.trim();
+ if(category&&category!=='all')u.searchParams.set('cat',category);else u.searchParams.delete('cat');
+ if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');
+ history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+}
+function initServiceState(){
+ try{const p=new URLSearchParams(location.search);const c=p.get('cat'),q=p.get('q');
+ if(c&&categories.includes(c))category=c;
+ if(q)by('search').value=q;}catch(e){}
+}
 function renderCards(){
  const i=idx(),q=norm(by('search').value.trim().toLowerCase()),result=services.filter(s=>(category==='all'||s[1]===category)&&(!q||norm((s.slice(3).flat().join(' ')+' '+(keywords[s[0]]||'')).toLowerCase()).includes(q)));
- const groups=categories.filter(k=>result.some(s=>s[1]===k)).map(k=>{const section=document.createElement('section');section.className='service-group';section.dataset.cat=k;const heading=document.createElement('h3');heading.className='group-title';heading.textContent=t(k);const cards=document.createElement('div');cards.className='group-cards';for(const s of result.filter(s=>s[1]===k)){const b=document.createElement('button');b.className='service-card';b.type='button';b.innerHTML='<div><h4>'+s[3+i]+'</h4><p>'+s[6+i]+'</p><span class="learn">'+t('learn')+' <span aria-hidden="true">→</span></span></div>';b.addEventListener('click',()=>openDetail(s[0]));cards.append(b)}section.append(heading,cards);return section});
- by('cards').replaceChildren(...groups);by('empty').hidden=!!result.length;
+ const cards=result.map((s,n)=>{
+  const el=document.createElement('article');
+  el.className='service-card svc-card'+(svcRevealed?'':' reveal');
+  el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-haspopup','dialog');
+  el.setAttribute('aria-label',s[3+i]+' — '+t('learn'));
+  el.style.setProperty('--cat','var(--c-'+s[1]+')');
+  el.style.setProperty('--d',Math.min(n,8)*55+'ms');
+  el.innerHTML='<span class="card-head"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(SVC_ICONS[s[0]]||'')+'</svg></span><span><span class="svc-cat">'+escHtml(t(s[1]))+'</span><h3>'+hlText(s[3+i])+'</h3></span></span><p>'+hlText(s[6+i])+'</p><ul class="preview">'+s[9+i].slice(0,2).map(x=>'<li>'+hlText(x)+'</li>').join('')+'</ul><span class="more" aria-hidden="true">'+escHtml(t('learn'))+' <span class="arr">→</span></span>';
+  el.addEventListener('click',()=>openDetail(s[0],el));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(s[0],el)}});
+  return el;
+ });
+ by('cards').replaceChildren(...cards);
+ if(!svcRevealed){requestAnimationFrame(()=>requestAnimationFrame(()=>{cards.forEach(c=>c.classList.add('in'));svcRevealed=true}));setTimeout(()=>{cards.forEach(c=>c.classList.add('in'))},1600)}
+ by('empty').hidden=!!result.length;
+ const cnt=by('svcCount');if(cnt)cnt.textContent=t('svcCount').replace('{n}',result.length);
+ const clr=by('clearSearch');if(clr){clr.hidden=!by('search').value;clr.setAttribute('aria-label',t('clearSearch'))}
+ const ea=by('emptyActions');
+ if(ea&&!result.length){ea.innerHTML='';const cb=document.createElement('button');cb.type='button';cb.textContent=t('clearSearch');cb.onclick=()=>{by('search').value='';category='all';syncQuery();renderFilters();renderCards();by('search').focus()};ea.append(cb);HOT_WORDS.forEach(h=>{const b=document.createElement('button');b.type='button';b.className='ehot';b.textContent=h.label[i];b.onclick=()=>{by('search').value=h.q[i];category='all';syncQuery();renderFilters();renderCards()};ea.append(b)})}
 }
-function setCategory(k){category=k;document.body.classList.add('anim-cards');clearTimeout(window._animT);window._animT=setTimeout(()=>document.body.classList.remove('anim-cards'),750);renderFilters();renderCards()}
+function renderActionBand(){const ab=by('applyBand');if(ab)ab.href=applyUrl()}
+function setCategory(k){category=k;syncQuery();document.body.classList.add('anim-cards');clearTimeout(window._animT);window._animT=setTimeout(()=>document.body.classList.remove('anim-cards'),750);renderFilters();renderCards()}
 
 /* ===== 热门查找词（2026-12-31 测试版新增）：标签与实际搜索词分离，三语同步 ===== */
 Object.assign(copy['zh-Hans'],{hotLabel:'热门查找'});
@@ -136,8 +189,8 @@ const HOT_WORDS=[
  {label:['学英文','學英文','Learn English'],q:['学英文','學英文','English']},
  {label:['新移民指南','新移民指南','Newcomer guide'],q:['新移民','新移民','newcomer']}
 ];
-function renderHotWords(){const box=by('hotWords');if(!box)return;box.setAttribute('aria-label',t('hotLabel'));const lab=document.createElement('span');lab.className='hot-label';lab.textContent=t('hotLabel');box.replaceChildren(lab,...HOT_WORDS.map(h=>{const b=document.createElement('button');b.type='button';b.textContent=h.label[idx()];b.onclick=()=>{by('search').value=h.q[idx()];category='all';document.body.classList.remove('anim-cards');renderFilters();renderCards();by('cards').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};return b}))}
-function renderFilters(){by('filters').replaceChildren(...['all',...categories].map(k=>{const b=document.createElement('button');b.type='button';b.textContent=t(k);b.classList.toggle('active',k===category);b.setAttribute('aria-pressed',String(k===category));b.onclick=()=>setCategory(k);return b}))}
+function renderHotWords(){const box=by('hotWords');if(!box)return;box.setAttribute('aria-label',t('hotLabel'));const lab=document.createElement('span');lab.className='hot-label';lab.textContent=t('hotLabel');box.replaceChildren(lab,...HOT_WORDS.map(h=>{const b=document.createElement('button');b.type='button';b.textContent=h.label[idx()];b.onclick=()=>{by('search').value=h.q[idx()];category='all';syncQuery();document.body.classList.remove('anim-cards');renderFilters();renderCards();by('cards').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};return b}))}
+function renderFilters(){by('filters').replaceChildren(...['all',...categories].map(k=>{const b=document.createElement('button');b.type='button';const n=k==='all'?services.length:services.filter(s=>s[1]===k).length;b.innerHTML='<span class="dot" aria-hidden="true"></span>'+escHtml(t(k))+'<span class="fcount" aria-hidden="true">'+n+'</span>';b.style.setProperty('--dot',k==='all'?'var(--green)':'var(--c-'+k+')');b.classList.toggle('active',k===category);b.setAttribute('aria-pressed',String(k===category));b.onclick=()=>{setCategory(k);const nb=by('filters').querySelector('[aria-pressed="true"]');if(nb)nb.focus({preventScroll:true})};return b}))}
 function renderResources(){const groups=[['resourceLife',[0,1,2,3,4,28,9,25,22]],['resourceHealth',[5,23,24,10,11,8,20,21,26]],['resourceFinance',[27,6,7,12,13,14,15,16,17]],['resourceEducation',[18,19]]];by('links').replaceChildren(...groups.map(([k,items])=>{const details=document.createElement('details');details.className='resource-group';details.open=true;const summary=document.createElement('summary');summary.textContent=t(k);const list=document.createElement('div');list.className='resource-links';for(const index of items){const [n,d,u]=official[index];const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=n;const small=document.createElement('small');small.textContent=d;a.append(small);list.append(a)}details.append(summary,list);return details}))}
 const serviceWho={
  language:['需要日常英文沟通、阅读信件表格或寻找口译翻译资源的新移民','需要日常英文溝通、閱讀信件表格或尋找口譯翻譯資源的新移民','Newcomers who need everyday English, help reading letters and forms, or interpretation and translation referrals'],
@@ -154,8 +207,24 @@ const serviceWho={
  community:['想参与社区活动、志愿服务或家庭互助的居民','想參與社區活動、志工服務或家庭互助的居民','Residents who want to join community activities, volunteering or family mutual support']
 };
 function infoHtml(id){const i=idx();const rows=[[t('infoWho'),(serviceWho[id]||[])[i]||''],[t('infoBook'),t('bookVal')]] /* 2026-12-29 用户决定:服务信息只保留适合对象与预约联系,其余行隐藏(文案保留可恢复) */;return '<h3>'+t('infoTitle')+'</h3><dl class="info-grid">'+rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl>'}
-function fillDetail(id){const s=services.find(s=>s[0]===id);if(!s)return;const i=idx();by('detailBody').innerHTML='<h2>'+s[3+i]+'</h2><p>'+s[6+i]+'</p><h3>'+t('topics')+'</h3><ul>'+s[9+i].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="notice">'+t('notice')+(id==='health'?' '+t('lawNotice'):id==='tax'?' '+t('taxNotice'):id==='college'?' '+t('collegeNotice'):id==='mental'?' '+t('mentalNotice'):id==='documents'?' '+t('documentsNotice'):id==='benefits'?' '+t('benefitsNotice'):id==='retirement'?' '+t('retirementNotice'):id==='dmv'?' '+t('vehicleNotice'):'')+'</p>'+infoHtml(id);if(id==='dmv'){const h=document.createElement('h3');h.textContent=t('vehicleLinks');const l=document.createElement('ul');for(let j=0;j<4;j++){const item=document.createElement('li'),a=document.createElement('a');a.href=official[1+j][2];a.target='_blank';a.rel='noopener noreferrer';a.textContent=t('vehicleLinkNames')[j];a.style.textDecoration='underline';item.append(a);l.append(item)}by('detailBody').append(h,l)}by('detail').setAttribute('aria-label',s[3+i]);{const da=by('detailApply');if(da)da.href=applyUrl(id)}}
-function openDetail(id){selected=id;fillDetail(id);by('detail').showModal()}
+function fillDetail(id,focusTitle){
+ const s=services.find(s=>s[0]===id);if(!s)return;const i=idx();
+ const notice=t('notice')+(id==='health'?' '+t('lawNotice'):id==='tax'?' '+t('taxNotice'):id==='college'?' '+t('collegeNotice'):id==='mental'?' '+t('mentalNotice'):id==='dmv'?' '+t('vehicleNotice'):'');
+ const rel=services.filter(r=>r[1]===s[1]&&r[0]!==id);
+ by('detailBody').innerHTML='<div class="dlg-bar" style="--cat:var(--c-'+s[1]+')" aria-hidden="true"></div><div class="dlg-in" style="--cat:var(--c-'+s[1]+')">'
+ +'<span class="svc-cat">'+escHtml(t(s[1]))+'</span><h2 id="dlgTitle" tabindex="-1">'+escHtml(s[3+i])+'</h2><p class="desc">'+escHtml(s[6+i])+'</p>'
+ +'<h3>'+escHtml(t('topics'))+'</h3><ul class="checklist">'+s[9+i].map(x=>'<li>'+escHtml(x)+'</li>').join('')+'</ul>'
+ +'<p class="notice">'+escHtml(notice)+'</p>'+infoHtml(id)
+ +(id==='dmv'?'<h3>'+escHtml(t('vehicleLinks'))+'</h3><ul class="checklist">'+[0,1,2,3].map(j=>'<li><a href="'+official[1+j][2]+'" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">'+escHtml(t('vehicleLinkNames')[j])+'</a></li>').join('')+'</ul>':'')
+ +'<div class="dlg-actions"><a class="btn primary" href="'+applyUrl(id)+'">'+escHtml(t('applyThis'))+'</a><a class="btn ghost" href="tel:+19098180083">'+escHtml(t('callUs'))+' (909) 818-0083</a></div>'
+ +'<p class="mail-line">'+escHtml(t('email'))+'：<a href="mailto:info@gcc365.com">info@gcc365.com</a></p>'
+ +(rel.length?'<div class="related"><h3>'+escHtml(t('related'))+'</h3><div class="rel-list">'+rel.map(r=>'<button type="button" data-related="'+r[0]+'">'+escHtml(r[3+i])+'</button>').join('')+'</div></div>':'')
+ +'</div>';
+ by('detail').setAttribute('aria-label',s[3+i]);
+ by('detailBody').querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>{selected=b.dataset.related;fillDetail(selected,true);by('detailBody').scrollTop=0});
+ if(focusTitle){const h=by('dlgTitle');if(h)h.focus({preventScroll:true})}
+}
+function openDetail(id,trigger){selected=id;lastTrigger=trigger||null;fillDetail(id);by('detail').showModal()}
 
 function surveyHtml(){const i=idx();const svc=services.map(s=>'<label class="check"><input type="checkbox" name="svc" value="'+s[0]+'"> '+s[3+i]+'</label>').join('');
 const checks=(name,items)=>items.map(x=>'<label class="check"><input type="checkbox" name="'+name+'" value="'+x[0]+'"> '+x[1]+'</label>').join('');
@@ -197,25 +266,25 @@ f.innerHTML='<p class="notice" role="status">'+t('surveyThanks')+'</p>';toast(t(
 catch(_){err.textContent=t('surveyErrSend');toast(t('surveyErrSend'),'error');by('svSubmit').disabled=false;by('svSubmit').classList.remove('waiting');}});}
 
 function showSection(id){document.querySelectorAll('main>section').forEach(sec=>{sec.classList.toggle('show',sec.id===id)});const el=by(id);if(el)el.scrollIntoView({behavior:'smooth'})}
-function goSection(id,push=true){if(id==='home'){document.querySelectorAll('main>section').forEach(sec=>sec.classList.remove('show'));window.scrollTo({top:0,behavior:'smooth'});if(push)history.pushState(null,'','#home');return}showSection(id);if(push)history.pushState(null,'','#'+id)}
+function goSection(id,push=true){if(id==='home'){document.querySelectorAll('main>section').forEach(sec=>sec.classList.remove('show'));window.scrollTo({top:0,behavior:'smooth'});if(push)history.pushState(null,'',location.pathname+location.search+'#home');return}showSection(id);if(push)history.pushState(null,'',location.pathname+location.search+'#'+id)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!by(id))return;const sec=by(id).closest('section');if(sec){e.preventDefault();goSection(sec.id)}});
 function applyHash(){const id=location.hash.slice(1);if(!id)return;const el=by(id);if(!el)return;const sec=el.closest('section');if(sec&&sec.id!=='home')showSection(sec.id)}
 window.addEventListener('hashchange',applyHash);
 window.addEventListener('popstate',applyHash);
 function render(){
- document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)});{const a=document.createElement('a');a.href=applyUrl();a.textContent=t('navApply');a.className='nav-apply';nm.append(a)}}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';{const al=by('applyLink');if(al)al.href=applyUrl()}renderFilters();renderHotWords();renderCards();renderSurvey();renderResources();if(selected)fillDetail(selected);splitHero();
+ document.documentElement.lang=lang;document.title=lang==='en'?'GCC365 Grace Community Center 365':lang==='zh-Hant'?'GCC365 365恩典社區關懷中心 | Grace Community Center 365':'GCC365 365恩典社区关怀中心 | Grace Community Center 365';document.querySelector('.brand').setAttribute('aria-label','GCC365 '+t('brand'));by('language').value=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));{const nm=by('navMenu');if(nm){nm.innerHTML='';services.forEach(sv=>{const a=document.createElement('a');a.href='#services';a.textContent=sv[3+idx()];a.onclick=e=>{e.preventDefault();openDetail(sv[0])};nm.append(a)});{const a=document.createElement('a');a.href=applyUrl();a.textContent=t('navApply');a.className='nav-apply';nm.append(a)}}}document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));by('search').setAttribute('aria-label',t('search'));by('close').setAttribute('aria-label',lang==='en'?'Close':lang==='zh-Hant'?'關閉':'关闭');by('menu').setAttribute('aria-label',lang==='en'?'Navigation menu':lang==='zh-Hant'?'導覽選單':'导航菜单');by('copyStatus').textContent='';{const al=by('applyLink');if(al)al.href=applyUrl()}renderFilters();renderHotWords();renderCards();renderActionBand();renderSurvey();renderResources();if(selected)fillDetail(selected);splitHero();
 }
 document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{by('search').value='';setCategory(b.dataset.category);showSection('services');by('serviceHeading').focus({preventScroll:true})}));
 by('language').onchange=e=>{lang=e.target.value;try{localStorage.setItem('gcc365-lang',lang)}catch{} render()};
-by('search').oninput=()=>{document.body.classList.remove('anim-cards');if(by('search').value.trim()&&category!=='all'){category='all';renderFilters()}renderCards()};
+by('search').oninput=()=>{document.body.classList.remove('anim-cards');if(by('search').value.trim()&&category!=='all'){category='all';renderFilters()}syncQuery();renderCards()};
+by('clearSearch').onclick=()=>{by('search').value='';syncQuery();renderCards();by('search').focus()};
 by('menu').onclick=()=>{let open=by('nav').classList.toggle('open');by('menu').setAttribute('aria-expanded',String(open))};
 by('nav').addEventListener('click',()=>{by('nav').classList.remove('open');by('menu').setAttribute('aria-expanded','false')});
 by('close').onclick=()=>by('detail').close();
-by('detailContact').onclick=()=>by('detail').close();
-by('detailHome').onclick=()=>by('detail').close();
+by('detail').addEventListener('close',()=>{if(lastTrigger&&document.contains(lastTrigger))lastTrigger.focus({preventScroll:true})});
 by('detail').addEventListener('click',e=>{if(e.target===by('detail'))by('detail').close()});
 by('copy').onclick=async()=>{try{await navigator.clipboard.writeText('info@gcc365.com');by('copyStatus').textContent=t('copied');toast(t('copied')+' · info@gcc365.com');const b=by('copy');b.innerHTML='<span class="tick" aria-hidden="true">✓</span> '+t('copied');clearTimeout(window._copyT);window._copyT=setTimeout(()=>{b.textContent=t('copy')},2200)}catch{by('copyStatus').textContent=t('copyFail');toast(t('copyFail'),'error')}};
-render();
+initServiceState();render();
 
 
 

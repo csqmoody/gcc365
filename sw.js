@@ -1,5 +1,5 @@
 // GCC365 PWA service worker: app shell cache, network-first for pages/API.
-const CACHE = "gcc365-v5-batch2";
+const CACHE = "gcc365-v6-svc5";
 const SHELL = ["/", "/logo.svg", "/manifest.json"];
 
 self.addEventListener("install", event => {
