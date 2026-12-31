@@ -137,3 +137,13 @@ Cloudflare 项目设置、D1 绑定、环境变量和域名状态以站长授权
 - [ ] 第一次真实修改在测试版或低风险内容上完成，并由站长确认正式站三语和手机版结果。
 - [ ] 管理密钥是否轮换、旧维护者权限是否保留或撤销，由站长明确决定。
 - [ ] 交接后更新本文的盘点日期、已知缺口和验证结果。
+
+## 12. 模拟接手后补齐的精确说明
+
+- 服务 ID 与公开状态以 `app.js` 的 `allServices` 和 `HIDDEN_SERVICES` 为准。当前公开 9 项：`language`、`dmv`、`health`、`tax`、`tutoring`、`college`、`newcomer`、`mental`、`community`。当前隐藏 3 项：`documents`、`benefits`、`retirement`。隐藏项数据仍在代码中，恢复必须取得站长明确批准，并同步检查服务区、问卷和申请类别。
+- 申请链接由 `app.js` 的 `applyUrl(category)` 生成，格式为 `https://admin.gcc365.com/apply?lang=<当前语言>`，服务详情再加 `&category=<服务ID>`。改服务 ID 前必须同时核对后台申请类别，不能只改主站。
+- 首屏定版核心文字：机构名“365恩典社区关怀中心 / Grace Community Center 365”；简体主标题“陪伴家庭 扎根社区”，繁體“陪伴家庭 扎根社區”，英文“Walking with families, rooted in community”；简体副文“为华裔家庭提供生活资讯、学习资源与社区关怀，让每一步成长都有方向。”；按钮“查找社区服务 / 联系我们”；欢迎联系电话 `(909) 818-0083`、邮箱 `info@gcc365.com`。三语完整文案以 `app.js` 当前语言表和 `index.html` 静态 fallback 为准，未经站长批准不改。
+- D1 当前代码涉及三张表：`pageviews`、`survey_responses`、`announcements`。调查表包含姓名、ZIP、服务选择、语言、联系方式、通知同意、志愿意愿和备注等字段；联系人接口从同一调查表读取同意通知者。公告表包含标题、正文和活动日期。表结构以各 Function 中的建表语句为准，生产数据范围和保留期限仍须站长确认。
+- 接口方法：`GET /api/announce` 公开读取最新公告，`POST`/`DELETE` 需管理密钥；`POST /api/survey` 提交调查，`GET` 需管理密钥且只返回汇总；`GET /api/contacts` 需管理密钥并返回同意通知的联系人；`/api/visits` 读写汇总计数。管理密钥不得放入截图、日志或公开文档；现有查询参数方式是安全债务，轮换和迁移鉴权方式须经站长批准。
+- `README.md` 若与本文冲突，以本文、`AGENTS.md` 和当前代码为准。仓库没有 `package.json` 或 Wrangler 配置，Cloudflare Pages 构建命令、输出目录、预览环境和回滚路径不在仓库中；接手时由站长授权后在 Cloudflare 后台核对，不要凭旧 README 猜测构建过程。
+- 本地只读检查命令：`node --check app.js`，并逐个检查 `functions/api/*.js` 语法。静态预览命令见 README；这些不能证明 Pages Functions、D1 或后台申请可用。

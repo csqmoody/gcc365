@@ -16,7 +16,7 @@ A multilingual community resource website for newcomers and families, supporting
 
 
 
-A static frontend with a first-party aggregate page-view counter backed by Cloudflare Pages Functions and D1. No form submissions or personal visitor details are stored by the counter. Only the preferred language is saved locally. Service areas are in planning; actual availability and professional qualifications must be confirmed.
+A static frontend with Cloudflare Pages Functions and D1 for aggregate page views, the community needs survey, consented contacts, and announcements. The page-view counter stores aggregate counts only; survey submissions may contain personal information and must never be committed to this public repository. Service areas are in planning; actual availability and professional qualifications must be confirmed.
 
 
 
@@ -48,10 +48,11 @@ Open http://localhost:8000.
 
 
 
-- `index.html` — standalone deployed page with inlined style and script to avoid stale mixed-asset versions
-- `style.css` — synchronized editable copy of the inline responsive stylesheet
-- `app.js` — synchronized editable copy of inline language content, service directory, links and interactions
-- `community.webp, logo.svg` — archived previous illustration; not referenced by the current page
+- `index.html` — deployed page structure, SEO, hero, and static fallback content; check it together with `app.js` and `style.css` for synchronized copies
+- `style.css` — responsive stylesheet
+- `app.js` — language content, service directory, links and interactions
+- `logo.svg` — current brand mark; do not replace without owner approval
+- `community.webp` — legacy illustrative image; verify current references before changing or deleting it
 - `functions/api/visits.js` — aggregate total and daily page views (Pacific time)
 - `functions/_middleware.js` — returns a real 404 page for unknown paths
 - `404.html` — not-found page (also served by the middleware)
@@ -61,7 +62,7 @@ Open http://localhost:8000.
 
 
 
-Production site: [gcc365.com](https://gcc365.com/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The build copies `index.html`, `404.html`, `style.css`, `app.js`, `community.webp`, `robots.txt`, and `sitemap.xml` into `dist/`; the root `functions/` directory is deployed as Pages Functions. To update the styles or app script, update their editable copies and synchronize the corresponding inline blocks in `index.html` in the same commit. Local static development requires no build step; visit counts are shown only on the production domain. The production D1 binding is `GCC365_STATS`. The database table is initialized with `CREATE TABLE IF NOT EXISTS pageviews (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0 CHECK (views >= 0)) WITHOUT ROWID;`.
+Production site: [gcc365.com](https://gcc365.com/). Cloudflare Pages is connected to the `main` branch and automatically deploys commits. The root `functions/` directory is deployed as Pages Functions. Build settings are managed in Cloudflare Pages and are not fully recorded in this repository; verify them in the Cloudflare dashboard after owner authorization instead of guessing. To update styles or scripts, check and synchronize any corresponding content in `index.html` in the same commit. Local static development requires no build step; visit counts are shown only on the production domain. The production D1 binding is `GCC365_STATS`. The database table is initialized with `CREATE TABLE IF NOT EXISTS pageviews (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0 CHECK (views >= 0)) WITHOUT ROWID;`.
 
 
 
@@ -92,4 +93,6 @@ Contact: info@gcc365.com
 
 
 
-Survey stats: GET /api/survey?key=SURVEY_ADMIN_KEY (key set in Cloudflare Pages env vars).
+## Maintenance handover
+
+New maintainers and AI agents must read `AGENTS.md`, `HANDOVER.md`, and `MAINTENANCE.md` before changing this site. Do not put management keys in URLs, screenshots, logs, or this public repository.
