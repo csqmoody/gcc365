@@ -323,3 +323,93 @@ nav a{transition:color var(--dur-fast) var(--ease-soft)}
 }
 
 .nav-menu a.nav-apply{border-top:1px solid #e3e8e3;font-weight:700}
+
+/* ===== 热门查找词（2026-12-31 测试版新增） ===== */
+.hot-words{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.hot-words .hot-label{font-weight:700;color:var(--muted);font-size:15px;margin-right:2px}
+.hot-words button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;font-weight:600}
+.hot-words button:hover{border-color:var(--green);color:var(--green);background:var(--soft)}
+/* 弹簧手感由 JS 驱动时，CSS 不再过渡 transform，避免双重动画；无 JS 时保留原 CSS 手感 */
+.js-spring .service-card,.js-spring .button,.js-spring .filters button,.js-spring .hot-words button{transition:background-color var(--dur-fast) var(--ease-soft),color var(--dur-fast) var(--ease-soft),box-shadow var(--dur) var(--ease-out),border-color var(--dur-fast) var(--ease-soft)}
+.js-spring .service-card:hover{transform:none}
+.js-spring .button:active,.js-spring .filters button:active{transform:none}
+
+/* ===== 深色模式（2026-12-31 测试版新增）：随系统自动切换，浅色外观不变 ===== */
+@media(prefers-color-scheme:dark){
+ :root{--ink:#e8efe9;--green:#8fd0ae;--dark:#0e1512;--teal:#8fd0ae;--gold:#c8b28a;--muted:#b3c0b7;--line:#33413a;--paper:#151c19;--soft:#1b2420;--cream:#121815;color-scheme:dark}
+ body{background:#101613!important;color:var(--ink)}
+ header{background:rgba(18,24,21,.86)}
+ header.scrolled{background:rgba(18,24,21,.96);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+ .language-bar{background:rgba(27,36,32,.75)}
+ .brand img{background:#fff;border-radius:8px;padding:2px 6px}
+ .brand b{color:var(--ink)} .brand b span{color:var(--green)}
+ .mark span:nth-child(2){background:#33584a} .mark span:nth-child(3){background:#4a7a63}
+ .mobile-menu{color:var(--ink)}
+ nav.open{background:#151c19}
+ .nav-menu{background:#1b2420;border-color:var(--line);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+ .nav-menu a{color:var(--ink)} .nav-menu a:hover{background:#2a3630}
+ .nav-menu a.nav-apply{border-top-color:var(--line)}
+ #announceBar{background:#2a2415!important;border-bottom-color:#8a6d1f!important;color:#f0e6d2}
+ #announceInner b{color:#e8c96a!important} #announceInner span{color:#c6d2c9!important}
+ .hero{background:var(--cream);color:var(--ink)}
+ .hero::before{background:radial-gradient(42% 55% at 18% 30%,rgba(143,208,174,.10),transparent 70%),radial-gradient(38% 50% at 85% 75%,rgba(201,151,28,.08),transparent 70%)}
+ .hero h1{color:var(--ink)}
+ .hero-org-zh{color:#f0e6d2} .hero-org-en{color:#d9b96a} .hero-org-en:after{background:#d9b96a}
+ .hero-welcome{color:var(--ink)} .hero-welcome a{color:var(--green)}
+ .hero-caption{color:var(--muted)}
+ .button,.hero .button{background:#1f6b4a;color:#fff;border-color:#1f6b4a}
+ .button:hover,.hero .button:hover{background:#18573c}
+ .button.secondary,.hero .button.secondary{background:transparent;color:var(--green);border-color:var(--green)}
+ .button.secondary:hover,.hero .button.secondary:hover{background:#1e2b25}
+ .find-panel{background:#1b2420;color:var(--ink);border-color:var(--line);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+ .find-list button{color:var(--ink);border-bottom-color:var(--line)}
+ .find-list button:hover{color:var(--green)} .find-list small{color:var(--muted)} .arrow{color:var(--green)}
+ h2{color:var(--ink)}
+ .search{background:#1b2420;border-color:var(--line);color:var(--muted)}
+ .search input{color:var(--ink)} .search input::placeholder{color:#93a69a}
+ .search:focus-within{outline-color:var(--green)}
+ .filters button{background:#1b2420;color:#c6d2c9;border-color:var(--line)}
+ .filters button.active{background:#1f6b4a;color:#fff;border-color:#1f6b4a}
+ .hot-words button{background:#1b2420;color:var(--ink);border-color:var(--line)}
+ .hot-words button:hover{border-color:var(--green);color:var(--green);background:#1e2b25}
+ .service-group{background:#151c19!important;border-color:var(--line)}
+ .service-card{background:#1e2823!important;color:var(--ink);box-shadow:0 4px 24px rgba(0,0,0,.35)}
+ .service-card:hover{border-color:#4a7a63;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+ .service-card p{color:var(--muted)}
+ .status-tag{background:#2a3630!important;color:#d7e2da!important}
+ .service-card .learn{background:#2a3630} .service-card .learn::after{color:#d7e2da}
+ .resource-section{background:var(--soft)}
+ .resource-group{background:#1b2420;border-color:var(--line)}
+ .resource-group summary{color:var(--ink)}
+ .resource-links{border-top-color:var(--line)}
+ .resource-links a{color:var(--ink)} .resource-links a:hover{background:#232f29}
+ .resource-links small{color:var(--muted)}
+ .event-box{background:#1b2420;border-color:var(--line);color:var(--ink)}
+ .event-box p{color:var(--muted)}
+ .volunteer-box{background:#16211c;border-color:var(--line);color:var(--ink)}
+ .volunteer-box p{color:#c6d2c9}
+ .volunteer-box .button.secondary{color:#e8efe9;border-color:#5f7268}
+ .volunteer-box .button.secondary:hover{background:#1e2b25}
+ .about{background:var(--soft)} .about-grid p{color:var(--muted)}
+ .values div{border-bottom-color:var(--line)} .values b{color:var(--green)} .values p{color:var(--muted)}
+ .status-box{background:var(--soft);border-color:var(--line)} .status-box p{color:var(--muted)}
+ .survey-form fieldset{border-color:var(--line)}
+ .survey-form input[type=text],.survey-form textarea,.survey-form select{background:#1b2420;color:var(--ink);border-color:var(--line)}
+ .survey-form small{color:var(--muted)} .survey-error{color:#ff9d94}
+ .survey-form .check input{accent-color:#2e8a5f}
+ .contact-box{background:#16211c;color:var(--ink)}
+ .contact-box h2{color:#fff} .contact-box p{color:#c6d2c9} .contact-box .privacy{color:#aebbb3}
+ .contact-links a{border-color:rgba(255,255,255,.25);color:var(--ink)}
+ .contact-links a:hover{background:rgba(255,255,255,.06)} .contact-links span{color:#aebbb3}
+ .copy{color:#9fd3b8}
+ .footer{border-top-color:var(--line);color:var(--muted)} .footer strong{color:var(--ink)}
+ .visit-stats strong{color:var(--green)}
+ dialog{background:#1b2420;color:var(--ink);box-shadow:0 15px 65px rgba(0,0,0,.6)}
+ dialog::backdrop{background:rgba(0,0,0,.65)}
+ .close{color:var(--muted)}
+ .notice{background:#232f29;color:#c6d2c9}
+ .info-grid>div{background:#1e2823} .info-grid>div:nth-child(even){background:#232f29}
+ .info-grid dt{color:var(--green)} .info-grid dd{color:var(--ink)}
+ .skip:focus{background:#1b2420;color:var(--ink)}
+ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--green)}
+}
