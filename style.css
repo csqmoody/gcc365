@@ -575,3 +575,31 @@ html[lang="en"] .hero h1{font-size:clamp(34px,4.6vw,54px)!important;line-height:
  #services .filters button{width:auto}
  #detail h2{font-size:25px!important}
 }
+
+/* ===== 2026-12-31 手机右侧遮挡修复（Victor 真机截图）=====
+   根源1：关闭按钮 float + #detailBody overflow:auto 形成 BFC，主体被挤窄 62px，右侧整列空白。
+   根源2：.info-grid 两列 128px+1fr，1fr 最小内容宽度被电话/电邮长串撑爆，overflow:hidden 切掉右边；
+          且旧层手机堆叠规则被后层 128px 规则覆盖，手机上一直是两列。
+   修法：关闭按钮改 absolute（仍固定在弹窗右上，不随内容滚动）；资讯表列用 minmax(0,1fr)、
+         手机上下堆叠、长串断行；各网格子项 min-width:0 防 min-content 撑宽；overflow-x:clip 仅作兜底。 */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.hero-grid>*,.resource-grid>*,.about-grid>*,.contact-box>*,.values>*,.participate>*,
+#services .svc-grid>*,.group-cards>*,.resource-links>*,.contact-links>*{min-width:0}
+.survey-form fieldset{min-width:0}
+.survey-form .check{overflow-wrap:anywhere}
+.resource-group summary span{min-width:0;overflow-wrap:anywhere}
+.language-switch{flex-wrap:wrap;justify-content:flex-end}
+.info-grid>div{grid-template-columns:128px minmax(0,1fr)}
+.info-grid dt,.info-grid dd{min-width:0;overflow-wrap:anywhere}
+#detail .close{position:absolute;top:14px;right:14px;float:none;margin:0}
+#detail .mail-line a{overflow-wrap:anywhere}
+#detail .btn{overflow-wrap:anywhere;text-align:center}
+@media(max-width:640px){
+  .info-grid>div{grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 16px}
+  #detail{max-width:calc(100% - 16px)}
+  .search{min-width:0}
+  .language-switch button{padding:10px 10px}
+  .brand img{max-width:62vw}
+  .button.small{white-space:normal}
+}
