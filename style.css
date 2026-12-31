@@ -413,3 +413,30 @@ nav a{transition:color var(--dur-fast) var(--ease-soft)}
  .skip:focus{background:#1b2420;color:var(--ink)}
  button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--green)}
 }
+
+
+/* ===== 第二批测试版覆盖块（2026-12-31）：动效收敛 / 服务卡去等重 / 筛选折叠 / 热门词收紧 ===== */
+/* 动效收敛：关无限光晕与入场动画；弹窗缩短；按压/弹簧手感保留（JS spring 不动） */
+.hero::before{animation:none}
+.hero h1 .ch{animation:none}
+main>section.show{animation:none}
+body.anim-cards .group-cards .service-card{animation:none}
+dialog[open]{animation:dialogIn .18s var(--ease-out) both}
+dialog::backdrop{animation:fadeIn .15s var(--ease-soft) both}
+/* 服务卡去等重：高度随内容，不再同高拉伸 */
+.group-cards{align-items:start}
+.group-cards .service-card{height:auto;min-height:0}
+/* 筛选折叠：默认收起，点开才展开类别按钮 */
+.filters-wrap{margin:0 0 18px}
+.filters-wrap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 2px;font-size:15px;font-weight:700;color:var(--muted)}
+.filters-wrap>summary::-webkit-details-marker{display:none}
+.filters-wrap>summary::after{content:"+";font-size:20px;line-height:1;color:var(--teal)}
+.filters-wrap[open]>summary::after{content:"−"}
+.filters-wrap .filters{margin:6px 0 4px}
+/* 热门词收紧为搜索提示区：小字、紧贴搜索框下；触控仍 ≥44px */
+.hot-words{gap:6px;margin:-12px 0 12px}
+.hot-words .hot-label{font-size:13px}
+.hot-words button{min-height:44px;padding:8px 13px;font-size:14px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
