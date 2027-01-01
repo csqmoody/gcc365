@@ -619,3 +619,10 @@ img,svg,video{max-width:100%}
 .volunteer-box .dir-list b{color:#f0d488}
 .volunteer-box .dir-list p,.volunteer-box p,.volunteer-box .soft{color:#e8efe9}
 .volunteer-box h3{color:#fff}
+.crisis-card{background:linear-gradient(150deg,#2b0a0d,#6e1218 55%,#8f1d22);color:#fff;border-radius:20px;padding:30px 28px;margin:26px 0 6px}
+.crisis-tag{display:inline-block;background:#ffffff2b;border-radius:999px;padding:7px 18px;font-weight:700;font-size:15px}
+.crisis-card h3{font-size:30px;margin:20px 0 14px;color:#fff}
+.crisis-card p{font-size:17px;line-height:1.85;margin:0;color:#ffe9e9}
+.crisis-num{display:block;text-align:center;font-size:92px;font-weight:800;line-height:1.1;margin:22px 0 4px;color:#fff}
+.crisis-sub{text-align:center!important;font-size:16px!important;color:#ffd9d9!important}
+@media(max-width:520px){.crisis-card h3{font-size:25px}.crisis-num{font-size:76px}.crisis-card p{font-size:16px}}
