@@ -27,8 +27,8 @@ try{
  const sizing={u_fit:2,u_scale:1,u_rotation:0,u_offsetX:0,u_offsetY:0,u_originX:.5,u_originY:.5,u_worldWidth:0,u_worldHeight:0};
  new m.ShaderMount(document.getElementById('shaderBg'),m.grainGradientFragmentShader,{...sizing,
   u_colorBack:getC('#123524'),u_colors:['#1f5c3d','#2e7d52','#c9971c','#0f2e1f'].map(getC),u_colorsCount:4,
-  u_softness:.85,u_intensity:.55,u_noise:.35,u_shape:6,u_noiseTexture:m.getShaderNoiseTexture()},
-  undefined,matchMedia('(prefers-reduced-motion: reduce)').matches?0:.3);
+  u_softness:.8,u_intensity:.75,u_noise:.5,u_shape:6,u_noiseTexture:m.getShaderNoiseTexture()},
+  undefined,matchMedia('(prefers-reduced-motion: reduce)').matches?0:.6);
 }catch(e){console.warn('shader fallback',e)}
 </script></body></html>
 
