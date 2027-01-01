@@ -615,3 +615,4 @@ img,svg,video{max-width:100%}
 .hero .hero-welcome{color:#fff!important}.hero .hero-welcome a{color:#e8c56a!important}
 .hero .button{background:#fff!important;color:#123524!important;border-color:#fff!important}
 .hero .button.secondary{background:transparent!important;color:#fff!important;border-color:#ffffffaa!important}
+.hero-welcome a{white-space:nowrap}
