@@ -603,3 +603,15 @@ img,svg,video{max-width:100%}
   .brand img{max-width:62vw}
   .button.small{white-space:normal}
 }
+
+/* Paper Shaders B 深绿颗粒渐变首屏（2026-12-31 用户批准上正式站） */
+.hero{position:relative;overflow:hidden;background:#123524;color:#fff}
+#shaderBg{position:absolute;inset:0;background:linear-gradient(120deg,#123524,#1f5c3d 55%,#0f2e1f)}
+#shaderBg canvas{width:100%;height:100%;display:block}
+.hero .shell{position:relative;z-index:2}
+.hero h1,.hero .hero-org-zh{color:#fff!important}
+.hero .hero-org-en{color:#e8c56a!important}
+.hero .lead,.hero .hero-caption{color:#eef3ea!important}
+.hero .hero-welcome{color:#fff!important}.hero .hero-welcome a{color:#e8c56a!important}
+.hero .button{background:#fff!important;color:#123524!important;border-color:#fff!important}
+.hero .button.secondary{background:transparent!important;color:#fff!important;border-color:#ffffffaa!important}
