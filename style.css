@@ -616,3 +616,6 @@ img,svg,video{max-width:100%}
 .hero .button{background:#fff!important;color:#123524!important;border-color:#fff!important}
 .hero .button.secondary{background:transparent!important;color:#fff!important;border-color:#ffffffaa!important}
 .hero-welcome a{white-space:nowrap}
+.volunteer-box .dir-list b{color:#f0d488}
+.volunteer-box .dir-list p,.volunteer-box p,.volunteer-box .soft{color:#e8efe9}
+.volunteer-box h3{color:#fff}
